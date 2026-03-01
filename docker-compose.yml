@@ -1,0 +1,10 @@
+services:
+  web:
+    build: .
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app            # The Bind Mount: Mac Code <-> Container Code
+      - /app/node_modules # Anonymous volume: Keeps container's modules separate
+    environment:
+      - CHOKIDAR_USEPOLLING=true # Helps HMR work smoothly on some VM setups
